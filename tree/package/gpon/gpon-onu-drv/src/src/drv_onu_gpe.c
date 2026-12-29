@@ -8095,6 +8095,10 @@ static void gtc_counter_total_reset(struct onu_control *ctrl, uint32_t rmask)
 	for (i = 0; i < 21; i++)
 		if ((m >> i) & 1u)
 			shadow[i] = 0;
+
+	/* bit14 (rx_gem_bytes_total): gtc_cnt_reset leaves GEM_RXBCNT running, so go on from its value, not from 0 */
+	if (m & 0x4000u)
+		shadow[14] = gtc_gem_rxbcnt_get();
 }
 
 static enum onu_errorcode onu_counter_total_reset(struct onu_control *ctrl,
